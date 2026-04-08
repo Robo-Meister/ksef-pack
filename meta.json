@@ -1,0 +1,14 @@
+{
+  "code": "ksef.integration.pack",
+  "name": "KSeF Provider Pack",
+  "type": "app",
+  "version": "0.1.0",
+  "publisher": "Robo Meister",
+  "description": "Integration pack with provider metadata and hooks for Poland's KSeF system.",
+  "tags": [
+    "ksef",
+    "poland",
+    "invoicing",
+    "compliance"
+  ]
+}

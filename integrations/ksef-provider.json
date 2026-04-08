@@ -1,0 +1,77 @@
+{
+  "type": "integration",
+  "name": "KSeF",
+  "description": "Polish e-invoicing (KSeF) provider metadata and hooks.",
+  "baseUrl": "https://ksef.mf.gov.pl",
+  "supportUrl": "https://www.podatki.gov.pl/ksef/",
+  "requirements": [
+    "ksef_environment",
+    "ksef_token",
+    "ksef_certificate",
+    "ksef_private_key",
+    "ksef_nip"
+  ],
+  "profileRequirements": [
+    "company_country",
+    "company_type",
+    "regulation_ksef"
+  ],
+  "frontRequirements": [
+    "invoice_number",
+    "invoice_date",
+    "buyer_nip",
+    "seller_nip"
+  ],
+  "scope": [
+    "invoicing",
+    "compliance"
+  ],
+  "events": [
+    "KSeF Invoice Issued (PL)",
+    "KSeF Invoice Corrected (PL)"
+  ],
+  "hooks": [
+    {
+      "name": "ksef.invoice.submit",
+      "description": "Submit an invoice to KSeF.",
+      "hook": "/ksef/invoices",
+      "method": "POST",
+      "needConfig": true,
+      "testable": true,
+      "action": [
+        {
+          "action": "KSeF Submit Invoice",
+          "type": 0
+        }
+      ]
+    },
+    {
+      "name": "ksef.invoice.status",
+      "description": "Fetch invoice processing status from KSeF.",
+      "hook": "/ksef/invoices/{reference}/status",
+      "method": "GET",
+      "needConfig": true,
+      "testable": true,
+      "action": [
+        {
+          "action": "KSeF Fetch Invoice Status",
+          "type": 0
+        }
+      ]
+    },
+    {
+      "name": "ksef.invoice.download",
+      "description": "Download the invoice payload from KSeF.",
+      "hook": "/ksef/invoices/{reference}",
+      "method": "GET",
+      "needConfig": true,
+      "testable": true,
+      "action": [
+        {
+          "action": "KSeF Download Invoice",
+          "type": 0
+        }
+      ]
+    }
+  ]
+}
